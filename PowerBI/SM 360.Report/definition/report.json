@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU12",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom805003144602942.json",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU12",
+          "path": "BaseThemes/Fluent2-CY26SU12.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Custom805003144602942.json",
+          "path": "Custom805003144602942.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "screen18329653121737433.png",
+          "path": "screen18329653121737433.png",
+          "type": "Image"
+        },
+        {
+          "name": "screen20734143433795904.png",
+          "path": "screen20734143433795904.png",
+          "type": "Image"
+        },
+        {
+          "name": "screen27157648487121844.png",
+          "path": "screen27157648487121844.png",
+          "type": "Image"
+        },
+        {
+          "name": "screen8970033924810344.png",
+          "path": "screen8970033924810344.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

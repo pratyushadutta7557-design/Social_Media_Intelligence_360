@@ -1,0 +1,97 @@
+table DimCampaign
+	lineageTag: 8cabf378-1585-41f3-adc4-1273910e86bb
+
+	column CampaignKey
+		dataType: string
+		lineageTag: 4305b26a-cdbb-46dd-9b0a-36dfdccc1973
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: string
+		lineageTag: 8dc4d3c4-248c-4c2f-8bc0-ac0f06775e69
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignName
+		dataType: string
+		lineageTag: fa454f73-87af-4f5b-be83-905fa24ae62c
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignType
+		dataType: string
+		lineageTag: 422a7094-dbd0-4e31-a664-dbc445292c07
+		summarizeBy: none
+		sourceColumn: CampaignType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objective
+		dataType: string
+		lineageTag: 29b58018-94c4-4303-a877-9ff2fb1c2791
+		summarizeBy: none
+		sourceColumn: Objective
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8cc4059f-6ccf-456f-9123-195f084bd25e
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 6c516411-1bbf-445d-8e0f-d7ba850450b0
+			defaultHierarchy: LocalDateTable_f32f5439-2d24-4540-b606-14a092189eaa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ac615eac-eecb-4501-9bea-26beebb22991
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 860c56fa-8da5-4d77-b84b-3e99bf84f36b
+			defaultHierarchy: LocalDateTable_bef2b6de-fac8-4556-9f7e-2cd157d7c899.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TargetROAS
+		dataType: double
+		lineageTag: 48e9b869-b7ff-4de3-aedc-ee25936ddf8a
+		summarizeBy: sum
+		sourceColumn: TargetROAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimCampaign = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\DimCampaign.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"CampaignKey", type text}, {"AccountKey", type text}, {"CampaignName", type text}, {"CampaignType", type text}, {"Objective", type text}, {"StartDate", type date}, {"EndDate", type date}, {"TargetROAS", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

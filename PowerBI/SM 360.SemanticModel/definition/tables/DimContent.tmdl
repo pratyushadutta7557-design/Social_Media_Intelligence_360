@@ -1,0 +1,128 @@
+table DimContent
+	lineageTag: 42121a01-02ea-4716-a958-ced13ef74f13
+
+	column ContentKey
+		dataType: string
+		lineageTag: 83ae9d0f-8708-4434-b7de-6a966fc5c255
+		summarizeBy: none
+		sourceColumn: ContentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: string
+		lineageTag: 87ad3dad-450b-407f-858e-93b339342267
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PublishDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef4b73fa-91ac-4012-9bfa-56911a43996c
+		summarizeBy: none
+		sourceColumn: PublishDate
+
+		variation Variation
+			isDefault
+			relationship: 98fd3960-6f3a-4b6b-bacd-ef6d41f4cb2a
+			defaultHierarchy: LocalDateTable_c8a1c6d9-34fb-488f-b5df-f6506e661fcf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PublishDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 27130fec-ccc9-4cd5-b11d-84edd8ffc168
+		summarizeBy: count
+		sourceColumn: PublishDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PublishHourUTC
+		dataType: int64
+		formatString: 0
+		lineageTag: 423b0aca-bd09-4750-95a5-85a6df6c75c3
+		summarizeBy: sum
+		sourceColumn: PublishHourUTC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PublishWeekday
+		dataType: string
+		lineageTag: f742493d-0ef9-47c7-8797-befb44ec68b1
+		summarizeBy: none
+		sourceColumn: PublishWeekday
+		sortByColumn: PublishWeekdayNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PublishWeekdayNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 26510ed5-0274-48b6-a57d-369b491a8e49
+		summarizeBy: sum
+		sourceColumn: PublishWeekdayNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContentFormat
+		dataType: string
+		lineageTag: aa55bd1d-b9b7-4114-bc06-e01bc0219d8b
+		summarizeBy: none
+		sourceColumn: ContentFormat
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContentTheme
+		dataType: string
+		lineageTag: b0c6acdd-b2cb-4696-bd13-1889f32ace72
+		summarizeBy: none
+		sourceColumn: ContentTheme
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatorType
+		dataType: string
+		lineageTag: 28126a84-d55a-419e-871d-4eebc0be99cf
+		summarizeBy: none
+		sourceColumn: CreatorType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostTitle
+		dataType: string
+		lineageTag: 3eb46ae3-e7c8-4477-b19b-d469f497484f
+		summarizeBy: none
+		sourceColumn: PostTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column VideoDurationSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 871645b2-f76c-4c57-8194-d4b16145bcb7
+		summarizeBy: sum
+		sourceColumn: VideoDurationSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column UTCBand = VAR h = INT(DimContent[PublishHourUTC]/4)*4 RETURN FORMAT(h,"00") & "–" & FORMAT(h+4,"00")
+		lineageTag: a21076ce-bed8-4ade-be17-74b2c509b187
+		summarizeBy: none
+
+	partition DimContent = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\DimContent.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ContentKey", type text}, {"AccountKey", type text}, {"PublishDate", type date}, {"PublishDateKey", Int64.Type}, {"PublishHourUTC", Int64.Type}, {"PublishWeekday", type text}, {"PublishWeekdayNumber", Int64.Type}, {"ContentFormat", type text}, {"ContentTheme", type text}, {"CreatorType", type text}, {"PostTitle", type text}, {"VideoDurationSeconds", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

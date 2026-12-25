@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SM 360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9d6103c5-85fe-4209-96c6-d5ccfc6a0bd8"
+  }
+}

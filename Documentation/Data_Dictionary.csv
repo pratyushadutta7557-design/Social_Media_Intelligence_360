@@ -1,0 +1,83 @@
+﻿Table,Column,Power BI type,Grain,Definition
+DimDate,DateKey,Whole number,Date,Calendar date in YYYYMMDD. Link to DimDate[DateKey].
+DimDate,Date,Date,Date,Calendar date. Mark as date table column.
+DimDate,Year,Whole number,Date,Calendar year.
+DimDate,Quarter,Text,Date,Calendar quarter.
+DimDate,MonthNumber,Whole number,Date,"Month number, 1–12."
+DimDate,MonthName,Text,Date,Abbreviated month; sort by MonthNumber.
+DimDate,YearMonth,Text,Date,"YYYY-MM, chronological sort."
+DimDate,MonthStart,Date,Date,First day of month.
+DimDate,WeekStart,Date,Date,Monday of the week.
+DimDate,DayOfWeek,Text,Date,Abbreviated weekday.
+DimDate,DayOfWeekNumber,Whole number,Date,Monday = 1; sort DayOfWeek.
+DimDate,IsMonthEnd,Whole number,Date,"1 for last calendar day of month, 0 otherwise."
+DimAccount,AccountKey,Text,Account/platform,Social account/platform key.
+DimAccount,Platform,Text,Account/platform,Social platform display name.
+DimAccount,AccountName,Text,Account/platform,Brand social account display name.
+DimAccount,Brand,Text,Account/platform,Fictional brand name.
+DimAccount,Market,Text,Account/platform,Account market scope.
+DimAccount,StartingFollowers,Whole number,Account/platform,"Initial follower balance at first dataset date; metadata only, not a time-series measure."
+DimAccount,PlatformColor,Text,Account/platform,Suggested hex color for platform visuals.
+DimContent,ContentKey,Text,Organic post,Unique organic post identifier.
+DimContent,AccountKey,Text,Organic post,Social account/platform key. Metadata only; hide after import; do not relate dimensions to DimAccount.
+DimContent,PublishDate,Date,Organic post,UTC publication date.
+DimContent,PublishDateKey,Whole number,Organic post,Publication date YYYYMMDD; reference metadata; do not create active DimDate relationship.
+DimContent,PublishHourUTC,Whole number,Organic post,UTC publication hour (0–23).
+DimContent,PublishWeekday,Text,Organic post,Publication weekday.
+DimContent,PublishWeekdayNumber,Whole number,Organic post,Monday = 1; sort PublishWeekday.
+DimContent,ContentFormat,Text,Organic post,"Post format, platform-dependent."
+DimContent,ContentTheme,Text,Organic post,Editorial content theme.
+DimContent,CreatorType,Text,Organic post,"Brand studio, creator partner, or community origin."
+DimContent,PostTitle,Text,Organic post,Synthetic descriptive content title.
+DimContent,VideoDurationSeconds,Whole number,Organic post,Video length in seconds; zero for non-video.
+DimCampaign,CampaignKey,Text,Paid campaign,Unique paid campaign identifier.
+DimCampaign,AccountKey,Text,Paid campaign,Social account/platform key. Metadata only; hide after import; do not relate dimensions to DimAccount.
+DimCampaign,CampaignName,Text,Paid campaign,Synthetic campaign label.
+DimCampaign,CampaignType,Text,Paid campaign,"Prospecting, Retargeting, or Seasonal."
+DimCampaign,Objective,Text,Paid campaign,Sales objective for all campaigns.
+DimCampaign,StartDate,Date,Paid campaign,Campaign start date inclusive.
+DimCampaign,EndDate,Date,Paid campaign,Campaign end date inclusive.
+DimCampaign,TargetROAS,Decimal,Paid campaign,Campaign revenue-to-spend goal in x; do not average unweighted.
+DimAudience,AudienceKey,Text,Country × age × gender,Unique country × age band × gender bucket.
+DimAudience,Country,Text,Country × age × gender,Audience country or Other grouping; exclude Other from geographic map only.
+DimAudience,AgeBand,Text,Country × age × gender,Age band label.
+DimAudience,AgeSort,Whole number,Country × age × gender,Age-band display sort.
+DimAudience,Gender,Text,Country × age × gender,"Women, Men, Other / unknown."
+FactAccountDaily,DateKey,Whole number,Date × account,Calendar date in YYYYMMDD. Link to DimDate[DateKey].
+FactAccountDaily,AccountKey,Text,Date × account,Social account/platform key.
+FactAccountDaily,OpeningFollowers,Whole number,Date × account,Follower balance at opening of date; use earliest selected day only.
+FactAccountDaily,NewFollowers,Whole number,Date × account,Gross follows acquired on day; additive.
+FactAccountDaily,Unfollows,Whole number,Date × account,Followers lost on day; additive.
+FactAccountDaily,ClosingFollowers,Whole number,Date × account,Follower balance at end of date; use latest selected day only.
+FactAccountDaily,ProfileVisits,Whole number,Date × account,"Account profile visits on day; events, not unique users."
+FactAccountDaily,OrganicImpressionsTarget,Whole number,Date × account,Synthetic planned organic impression count by day and account.
+FactAccountDaily,NetFollowersTarget,Whole number,Date × account,Synthetic planned net new followers by day and account.
+FactContentDaily,DateKey,Whole number,Activity date × organic post,Calendar date in YYYYMMDD. Link to DimDate[DateKey].
+FactContentDaily,AccountKey,Text,Activity date × organic post,Social account/platform key.
+FactContentDaily,ContentKey,Text,Activity date × organic post,Unique organic post identifier.
+FactContentDaily,PostAgeDays,Whole number,Activity date × organic post,"Activity date minus publish date, 0–20; daily incremental performance only."
+FactContentDaily,Impressions,Whole number,Activity date × organic post,"Organic content displays on activity date; events, not unique people."
+FactContentDaily,Likes,Whole number,Activity date × organic post,Organic likes/reactions.
+FactContentDaily,Comments,Whole number,Activity date × organic post,Organic comments.
+FactContentDaily,Shares,Whole number,Activity date × organic post,Organic shares.
+FactContentDaily,Saves,Whole number,Activity date × organic post,Organic saves where modeled; zero on platforms without comparable saves.
+FactContentDaily,LinkClicks,Whole number,Activity date × organic post,Organic outbound link clicks (separate from engagement).
+FactContentDaily,VideoViews,Whole number,Activity date × organic post,"Harmonized synthetic video views, zero for non-video."
+FactContentDaily,VideoCompletions,Whole number,Activity date × organic post,"Harmonized synthetic completed views, zero for non-video."
+FactContentDaily,WatchSeconds,Whole number,Activity date × organic post,"Total modeled seconds watched, additive; zero for non-video."
+FactPaidSocialDaily,DateKey,Whole number,Date × paid campaign,Calendar date in YYYYMMDD. Link to DimDate[DateKey].
+FactPaidSocialDaily,AccountKey,Text,Date × paid campaign,Social account/platform key.
+FactPaidSocialDaily,CampaignKey,Text,Date × paid campaign,Unique paid campaign identifier.
+FactPaidSocialDaily,BudgetUSD,Fixed decimal,Date × paid campaign,"Planned paid social budget in USD, additive."
+FactPaidSocialDaily,SpendUSD,Fixed decimal,Date × paid campaign,"Actual paid social spend in USD, additive."
+FactPaidSocialDaily,PaidImpressions,Whole number,Date × paid campaign,"Paid ad displays; events, not unique users."
+FactPaidSocialDaily,PaidLinkClicks,Whole number,Date × paid campaign,Paid outbound ad clicks.
+FactPaidSocialDaily,LandingPageViews,Whole number,Date × paid campaign,Modeled attributed landing-page views.
+FactPaidSocialDaily,AddToCart,Whole number,Date × paid campaign,Modeled attributed add-to-cart events.
+FactPaidSocialDaily,Purchases,Whole number,Date × paid campaign,"Modeled attributed purchases, deduplicated within this synthetic paid dataset."
+FactPaidSocialDaily,AttributedRevenueUSD,Fixed decimal,Date × paid campaign,Modeled paid-attributed purchase revenue in USD; not business-wide revenue.
+FactPaidSocialDaily,TargetRevenueUSD,Fixed decimal,Date × paid campaign,"Actual spend × campaign target ROAS, rounded cents; supports spend-weighted target."
+FactAudienceMonthly,DateKey,Whole number,Month-end date × account × demographic bucket,Calendar date in YYYYMMDD. Link to DimDate[DateKey].
+FactAudienceMonthly,AccountKey,Text,Month-end date × account × demographic bucket,Social account/platform key.
+FactAudienceMonthly,AudienceKey,Text,Month-end date × account × demographic bucket,Unique country × age band × gender bucket.
+FactAudienceMonthly,FollowerCount,Whole number,Month-end date × account × demographic bucket,Month-end follower count for one exclusive demographic bucket; never sum across months.

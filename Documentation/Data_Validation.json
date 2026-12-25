@@ -1,0 +1,57 @@
+{
+  "dates": [
+    "2024-12-01",
+    "2026-11-30"
+  ],
+  "row_counts": {
+    "DimDate": 730,
+    "DimAccount": 5,
+    "DimContent": 2476,
+    "DimCampaign": 130,
+    "DimAudience": 90,
+    "FactAccountDaily": 3650,
+    "FactContentDaily": 51254,
+    "FactPaidSocialDaily": 8420,
+    "FactAudienceMonthly": 10800
+  },
+  "period_default": {
+    "Organic Impressions": 64847301,
+    "Paid Impressions": 96396256,
+    "Total Impressions": 161243557,
+    "Organic Engagements": 4308161,
+    "Organic Engagement Rate": 0.06643547123110027,
+    "Closing Followers": 654343,
+    "Net Followers": 134885,
+    "Paid Spend USD": 826392.78,
+    "Paid Revenue USD": 2831629.82,
+    "Paid ROAS": 3.4264939003944344,
+    "Paid Purchases": 37990,
+    "Organic Impressions Target": 47627869,
+    "Paid Budget USD": 825726.91
+  },
+  "period_prior": {
+    "Organic Impressions": 60058840,
+    "Paid Impressions": 90758677,
+    "Total Impressions": 150817517,
+    "Organic Engagements": 4000769,
+    "Organic Engagement Rate": 0.06661415704998631,
+    "Closing Followers": 519458,
+    "Net Followers": 125458,
+    "Paid Spend USD": 796435.05,
+    "Paid Revenue USD": 2608969.52,
+    "Paid ROAS": 3.27580952144183,
+    "Paid Purchases": 34997,
+    "Organic Impressions Target": 42784414,
+    "Paid Budget USD": 797825.99
+  },
+  "checks": [
+    "Primary key and fact grain uniqueness",
+    "All fact foreign keys valid",
+    "Account follower daily roll-forward and continuity",
+    "Audience buckets reconcile to month-end account followers",
+    "Content engagements and video counts bounded",
+    "Paid funnel stages monotonic",
+    "Account keys consistent across content/campaign dimensions",
+    "Nonnegative spend and positive budget"
+  ]
+}

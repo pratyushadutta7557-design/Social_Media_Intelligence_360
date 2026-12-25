@@ -1,0 +1,81 @@
+table DimAccount
+	lineageTag: 45d78579-e9d9-412b-ac88-fee80ba60586
+
+	column AccountKey
+		dataType: string
+		lineageTag: 4fb47885-7150-48ea-b6e0-230faf7ce895
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Platform
+		dataType: string
+		lineageTag: 72d388d0-cd6e-47d9-b66e-8e37fc5036b0
+		summarizeBy: none
+		sourceColumn: Platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountName
+		dataType: string
+		lineageTag: 1318e017-3b77-4602-925c-159b899df6d0
+		summarizeBy: none
+		sourceColumn: AccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 247a7278-40c3-47e6-a96b-e47a6bef4380
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: 37522c84-f204-4c34-b85e-cf7ad5e1b1e2
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartingFollowers
+		dataType: int64
+		formatString: 0
+		lineageTag: daec833a-f98b-464b-a474-3425057730c5
+		summarizeBy: sum
+		sourceColumn: StartingFollowers
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlatformColor
+		dataType: string
+		lineageTag: 87b9214b-f96d-43d6-b9e7-fb7e80e88f51
+		summarizeBy: none
+		sourceColumn: PlatformColor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Platform Icon' = SWITCH(DimAccount[Platform], "Instagram", "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><g fill='none' stroke='%23C13584' stroke-width='2.3'><rect x='2' y='2' width='20' height='20' rx='6'/><circle cx='12' cy='12' r='4.7'/></g><circle cx='18' cy='6' r='1.4' fill='%23C13584'/></svg>", "TikTok", "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><path fill='%23009E99' d='M11 2h4q1 5 6 5v4q-4 0-6-2v7a7 7 0 1 1-7-7v4a3 3 0 1 0 3 3z'/></svg>", "Facebook", "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><circle cx='12' cy='12' r='11' fill='%231877F2'/><path fill='white' d='M10 23v-9H7v-4h3V8q0-5 5-5h3v4h-2q-2 0-2 2v1h4l-1 4h-3v9z'/></svg>", "YouTube", "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><rect x='0' y='4' width='24' height='16' rx='5' fill='%23E32626'/><path fill='white' d='M10 8v8l7-4z'/></svg>", "X", "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><path fill='%23242C30' d='M2 2h6l5 7 6-7h3l-8 9 8 11h-6l-6-8-7 8H0l9-10zm4 2 11 16h2L8 4z'/></svg>")
+		lineageTag: e81b5da2-b6ed-4cbd-8ede-10f773975f7d
+		dataCategory: ImageUrl
+		summarizeBy: none
+
+	column 'Platform Label' = SWITCH(DimAccount[Platform], "Instagram", "◎  Instagram", "TikTok", "♪  TikTok", "Facebook", "ⓕ  Facebook", "YouTube", "▶  YouTube", "X", "𝕏  X")
+		lineageTag: 2d9bace3-aa06-4836-afd1-e6343d0de9bd
+		summarizeBy: none
+
+	partition DimAccount = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\DimAccount.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"AccountKey", type text}, {"Platform", type text}, {"AccountName", type text}, {"Brand", type text}, {"Market", type text}, {"StartingFollowers", Int64.Type}, {"PlatformColor", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

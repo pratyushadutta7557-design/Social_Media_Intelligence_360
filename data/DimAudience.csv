@@ -1,0 +1,91 @@
+﻿AudienceKey,Country,AgeBand,AgeSort,Gender
+A001,United States,18–24,1,Women
+A002,United States,18–24,1,Men
+A003,United States,18–24,1,Other / unknown
+A004,United States,25–34,2,Women
+A005,United States,25–34,2,Men
+A006,United States,25–34,2,Other / unknown
+A007,United States,35–44,3,Women
+A008,United States,35–44,3,Men
+A009,United States,35–44,3,Other / unknown
+A010,United States,45–54,4,Women
+A011,United States,45–54,4,Men
+A012,United States,45–54,4,Other / unknown
+A013,United States,55+,5,Women
+A014,United States,55+,5,Men
+A015,United States,55+,5,Other / unknown
+A016,United Kingdom,18–24,1,Women
+A017,United Kingdom,18–24,1,Men
+A018,United Kingdom,18–24,1,Other / unknown
+A019,United Kingdom,25–34,2,Women
+A020,United Kingdom,25–34,2,Men
+A021,United Kingdom,25–34,2,Other / unknown
+A022,United Kingdom,35–44,3,Women
+A023,United Kingdom,35–44,3,Men
+A024,United Kingdom,35–44,3,Other / unknown
+A025,United Kingdom,45–54,4,Women
+A026,United Kingdom,45–54,4,Men
+A027,United Kingdom,45–54,4,Other / unknown
+A028,United Kingdom,55+,5,Women
+A029,United Kingdom,55+,5,Men
+A030,United Kingdom,55+,5,Other / unknown
+A031,Canada,18–24,1,Women
+A032,Canada,18–24,1,Men
+A033,Canada,18–24,1,Other / unknown
+A034,Canada,25–34,2,Women
+A035,Canada,25–34,2,Men
+A036,Canada,25–34,2,Other / unknown
+A037,Canada,35–44,3,Women
+A038,Canada,35–44,3,Men
+A039,Canada,35–44,3,Other / unknown
+A040,Canada,45–54,4,Women
+A041,Canada,45–54,4,Men
+A042,Canada,45–54,4,Other / unknown
+A043,Canada,55+,5,Women
+A044,Canada,55+,5,Men
+A045,Canada,55+,5,Other / unknown
+A046,Australia,18–24,1,Women
+A047,Australia,18–24,1,Men
+A048,Australia,18–24,1,Other / unknown
+A049,Australia,25–34,2,Women
+A050,Australia,25–34,2,Men
+A051,Australia,25–34,2,Other / unknown
+A052,Australia,35–44,3,Women
+A053,Australia,35–44,3,Men
+A054,Australia,35–44,3,Other / unknown
+A055,Australia,45–54,4,Women
+A056,Australia,45–54,4,Men
+A057,Australia,45–54,4,Other / unknown
+A058,Australia,55+,5,Women
+A059,Australia,55+,5,Men
+A060,Australia,55+,5,Other / unknown
+A061,Germany,18–24,1,Women
+A062,Germany,18–24,1,Men
+A063,Germany,18–24,1,Other / unknown
+A064,Germany,25–34,2,Women
+A065,Germany,25–34,2,Men
+A066,Germany,25–34,2,Other / unknown
+A067,Germany,35–44,3,Women
+A068,Germany,35–44,3,Men
+A069,Germany,35–44,3,Other / unknown
+A070,Germany,45–54,4,Women
+A071,Germany,45–54,4,Men
+A072,Germany,45–54,4,Other / unknown
+A073,Germany,55+,5,Women
+A074,Germany,55+,5,Men
+A075,Germany,55+,5,Other / unknown
+A076,Other,18–24,1,Women
+A077,Other,18–24,1,Men
+A078,Other,18–24,1,Other / unknown
+A079,Other,25–34,2,Women
+A080,Other,25–34,2,Men
+A081,Other,25–34,2,Other / unknown
+A082,Other,35–44,3,Women
+A083,Other,35–44,3,Men
+A084,Other,35–44,3,Other / unknown
+A085,Other,45–54,4,Women
+A086,Other,45–54,4,Men
+A087,Other,45–54,4,Other / unknown
+A088,Other,55+,5,Women
+A089,Other,55+,5,Men
+A090,Other,55+,5,Other / unknown

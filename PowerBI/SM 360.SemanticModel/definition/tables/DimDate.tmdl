@@ -1,0 +1,733 @@
+table DimDate
+	lineageTag: a81f79eb-6c6e-48d4-b18e-d850ba3bdf62
+
+	measure 'Organic Impressions' = SUM ( FactContentDaily[Impressions] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 8afee25a-b581-432d-bfd7-3e02fd3b1343
+
+	measure Likes = SUM ( FactContentDaily[Likes] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 14d8d075-28ba-4817-95f8-6ffddad35c94
+
+	measure Comments = SUM ( FactContentDaily[Comments] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: cc972758-9fe0-4c27-aa61-699478e95010
+
+	measure Shares = SUM ( FactContentDaily[Shares] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 53501ab2-284c-4a75-9050-f9f62a84f94a
+
+	measure Saves = SUM ( FactContentDaily[Saves] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 71a6b3a2-7534-4beb-8bfb-6aae54eb555a
+
+	measure 'Organic Link Clicks' = SUM ( FactContentDaily[LinkClicks] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 657863e7-544b-4c3e-b21f-4eafb4d3e933
+
+	measure 'Video Views' = SUM ( FactContentDaily[VideoViews] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: cea8f024-8f04-42dd-811a-7e7aa6f4e82f
+
+	measure 'Video Completions' = SUM ( FactContentDaily[VideoCompletions] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 6e751ac6-f61c-47f8-94c8-8c8ec6a06e50
+
+	measure 'Watch Seconds' = SUM ( FactContentDaily[WatchSeconds] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: f84aa943-272b-4e8b-89b2-4a42ab41739e
+
+	measure 'Organic Engagements' = [Likes] + [Comments] + [Shares] + [Saves]
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: f123dac0-dfc4-4c94-824a-1158a6b4f3bb
+
+	measure 'Organic Engagement Rate' = DIVIDE ( [Organic Engagements], [Organic Impressions] )
+		formatString: 0.00%
+		displayFolder: Social analytics
+		lineageTag: 1108a6a4-d7f2-456e-b7e6-ae5183a2525b
+
+	measure 'Organic CTR' = DIVIDE ( [Organic Link Clicks], [Organic Impressions] )
+		formatString: 0.00%
+		displayFolder: Social analytics
+		lineageTag: ec519a11-d03e-4fc7-aabc-fffc72c1c32e
+
+	measure 'Video Completion Rate' = DIVIDE ( [Video Completions], [Video Views] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 32a0c947-f121-4e28-8eda-316c215b348c
+
+	measure 'Avg Watch Seconds' = DIVIDE ( [Watch Seconds], [Video Views] )
+		formatString: 0.0
+		displayFolder: Social analytics
+		lineageTag: c73c9987-0b28-4bf1-8b0a-b4cf2d8bcb7c
+
+	measure 'Total Impressions' = [Organic Impressions] + [Paid Impressions]
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 20bf1693-e08e-4cd0-8415-6fc642a6940e
+
+	measure 'Paid Impression Share' = DIVIDE ( [Paid Impressions], [Total Impressions] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: d024f31d-de48-4162-a761-49bb485c4d07
+
+	measure 'Organic Impressions Target' = SUM ( FactAccountDaily[OrganicImpressionsTarget] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 27cdbccf-3b80-48f7-bd6a-9133bd44abad
+
+	measure 'Organic Target Attainment' = DIVIDE ( [Organic Impressions], [Organic Impressions Target] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 6813c2e9-0e7b-4c96-af7f-92d9624e4887
+
+	measure 'Organic Impressions Variance' = [Organic Impressions] - [Organic Impressions Target]
+		formatString: +#,0;-#,0;0
+		displayFolder: Social analytics
+		lineageTag: 51b6f53a-b64f-479e-adff-830bdffde34e
+
+	measure 'Posts Published' = CALCULATE ( DISTINCTCOUNT ( FactContentDaily[ContentKey] ), FactContentDaily[PostAgeDays] = 0 )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: d419a9e1-07e1-4329-b4a4-1f6442a1b78c
+
+	measure 'Active Posts' = DISTINCTCOUNT ( FactContentDaily[ContentKey] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 21afb390-0018-4e73-8043-649bc5448486
+
+	measure 'Engagements per Active Post' = DIVIDE ( [Organic Engagements], [Active Posts] )
+		formatString: #,0.0
+		displayFolder: Social analytics
+		lineageTag: f8e4c2b9-faf2-4907-9ad8-e307d8cefef6
+
+	measure 'Mature Posts 7D' = VAR StartOfWindow = MIN ( DimDate[Date] ) VAR LastEligible = MAX ( DimDate[Date] ) - 6 RETURN CALCULATE ( DISTINCTCOUNT ( FactContentDaily[ContentKey] ), FactContentDaily[PostAgeDays] = 0, KEEPFILTERS ( DimContent[PublishDate] >= StartOfWindow ), KEEPFILTERS ( DimContent[PublishDate] <= LastEligible ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 7da29ad5-8f2b-474f-bd2c-f677e49acc12
+
+	measure 'Organic Impressions 7D' = VAR StartOfWindow = MIN ( DimDate[Date] ) VAR LastEligible = MAX ( DimDate[Date] ) - 6 RETURN CALCULATE ( [Organic Impressions], KEEPFILTERS ( FactContentDaily[PostAgeDays] <= 6 ), KEEPFILTERS ( DimContent[PublishDate] >= StartOfWindow ), KEEPFILTERS ( DimContent[PublishDate] <= LastEligible ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: ead66d6c-30ea-4fa7-8b1d-e0d1f729cf84
+
+	measure 'Organic Engagements 7D' = VAR StartOfWindow = MIN ( DimDate[Date] ) VAR LastEligible = MAX ( DimDate[Date] ) - 6 RETURN CALCULATE ( [Organic Engagements], KEEPFILTERS ( FactContentDaily[PostAgeDays] <= 6 ), KEEPFILTERS ( DimContent[PublishDate] >= StartOfWindow ), KEEPFILTERS ( DimContent[PublishDate] <= LastEligible ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 8a0ff4b7-cdc0-4ff5-83d9-f7043d784eac
+
+	measure 'Engagement Rate 7D' = DIVIDE ( [Organic Engagements 7D], [Organic Impressions 7D] )
+		formatString: 0.00%
+		displayFolder: Social analytics
+		lineageTag: b486370e-75a4-48cb-85a1-d4aca6fb681e
+
+	measure 'Avg Impressions per Mature Post' = DIVIDE ( [Organic Impressions 7D], [Mature Posts 7D] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 85cde0f1-892c-41fe-9a5e-57672035478b
+
+	measure 'Post Rank 7D' = IF ( NOT ISBLANK ( [Organic Engagements 7D] ), RANKX ( ALLSELECTED ( DimContent ), [Organic Engagements 7D], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 3d26e478-c56b-43b9-8906-725c92748bae
+
+	measure 'New Followers' = SUM ( FactAccountDaily[NewFollowers] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 1e8401d5-3c06-4786-a81b-8d2c1ca45af3
+
+	measure Unfollows = SUM ( FactAccountDaily[Unfollows] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 2230c228-aa7b-4932-8c9b-6d7dde5a50ac
+
+	measure 'Profile Visits' = SUM ( FactAccountDaily[ProfileVisits] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 0f045f5d-9ce4-4221-a572-7e1e0da2337c
+
+	measure 'Net Followers Target' = SUM ( FactAccountDaily[NetFollowersTarget] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 22f0efce-ecc4-4d41-a9c1-1db761bc0129
+
+	measure 'Opening Followers' = VAR SnapshotDate = MIN ( DimDate[DateKey] ) RETURN CALCULATE ( SUM ( FactAccountDaily[OpeningFollowers] ), KEEPFILTERS ( DimDate[DateKey] = SnapshotDate ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 09c888a5-7d6f-4d04-bedf-f5f53cb9245e
+
+	measure 'Closing Followers' = VAR SnapshotDate = MAX ( DimDate[DateKey] ) RETURN CALCULATE ( SUM ( FactAccountDaily[ClosingFollowers] ), KEEPFILTERS ( DimDate[DateKey] = SnapshotDate ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: eafebf56-3ce8-4f52-a806-66301e5dac3f
+
+	measure 'Net Followers' = [New Followers] - [Unfollows]
+		formatString: +#,0;-#,0;0
+		displayFolder: Social analytics
+		lineageTag: 98d546aa-423f-48a3-aefa-2ce3cc63692f
+
+	measure 'Follower Growth Rate' = DIVIDE ( [Net Followers], [Opening Followers] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 4cf07c55-009d-450a-a363-27ecc85ee432
+
+	measure 'Net Follower Target Attainment' = DIVIDE ( [Net Followers], [Net Followers Target] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 8b14c410-43c1-4fb3-b235-9020dfcbbaca
+
+	measure 'Unfollow Rate' = DIVIDE ( [Unfollows], [Opening Followers] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 5eceaa52-a9f7-4598-b4a9-885b1f070392
+
+	measure 'Audience Followers' = VAR SnapshotDate = CALCULATE ( MAX ( FactAudienceMonthly[DateKey] ), REMOVEFILTERS ( DimAudience ) ) RETURN IF ( NOT ISBLANK ( SnapshotDate ), CALCULATE ( SUM ( FactAudienceMonthly[FollowerCount] ), KEEPFILTERS ( FactAudienceMonthly[DateKey] = SnapshotDate ) ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: ed219700-8b02-419c-8085-3fd2faf50e9e
+
+	measure 'Audience Share' = DIVIDE ( [Audience Followers], CALCULATE ( [Audience Followers], REMOVEFILTERS ( DimAudience ) ) )
+		formatString: 0.00%
+		displayFolder: Social analytics
+		lineageTag: d9a9c758-3b07-477c-9e7d-272f0227f3c6
+
+	measure 'Audience Snapshot Label' = VAR SnapshotDate = CALCULATE ( MAX ( FactAudienceMonthly[DateKey] ), REMOVEFILTERS ( DimAudience ) ) RETURN IF ( NOT ISBLANK ( SnapshotDate ), FORMAT ( DATE ( INT ( SnapshotDate / 10000 ), MOD ( INT ( SnapshotDate / 100 ), 100 ), MOD ( SnapshotDate, 100 ) ), "dd MMM yyyy" ), "No month-end in selection" )
+		displayFolder: Social analytics
+		lineageTag: d58b1f71-bd58-47ad-8f5e-761d610974c3
+
+	measure 'Paid Impressions' = SUM ( FactPaidSocialDaily[PaidImpressions] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: a3f1a021-58db-405e-a33b-20e38ffd2b76
+
+	measure 'Paid Link Clicks' = SUM ( FactPaidSocialDaily[PaidLinkClicks] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 011214a4-7851-4c75-ac9a-326dfb650878
+
+	measure 'Landing Page Views' = SUM ( FactPaidSocialDaily[LandingPageViews] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 55214020-272f-460e-9c22-61b71c51ac71
+
+	measure 'Add to Cart' = SUM ( FactPaidSocialDaily[AddToCart] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 265268d8-de9a-4f2a-99c7-b47f2bd4b5f3
+
+	measure 'Paid Purchases' = SUM ( FactPaidSocialDaily[Purchases] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 61de01fa-283a-4af8-81cd-11dc55d7a378
+
+	measure 'Paid Spend' = SUM ( FactPaidSocialDaily[SpendUSD] )
+		formatString: $#,0.00
+		displayFolder: Social analytics
+		lineageTag: 5efe245c-995b-47d1-a8b4-f038f5ed086f
+
+	measure 'Paid Budget' = SUM ( FactPaidSocialDaily[BudgetUSD] )
+		formatString: $#,0.00
+		displayFolder: Social analytics
+		lineageTag: 0c65f701-eeb3-4ea6-92fc-ab0a9b7d1c8f
+
+	measure 'Paid Revenue' = SUM ( FactPaidSocialDaily[AttributedRevenueUSD] )
+		formatString: $#,0.00
+		displayFolder: Social analytics
+		lineageTag: 98137556-b838-4255-b3ff-57d5827f0720
+
+	measure 'Paid Target Revenue' = SUM ( FactPaidSocialDaily[TargetRevenueUSD] )
+		formatString: $#,0.00
+		displayFolder: Social analytics
+		lineageTag: eb19e9e9-f1d7-48d3-94e8-5fa8a2492f66
+
+	measure 'Paid CTR' = DIVIDE ( [Paid Link Clicks], [Paid Impressions] )
+		formatString: 0.00%
+		displayFolder: Social analytics
+		lineageTag: 4939b307-4f6e-4e66-aab7-53e033da5b50
+
+	measure CPC = DIVIDE ( [Paid Spend], [Paid Link Clicks] )
+		formatString: $0.00
+		displayFolder: Social analytics
+		lineageTag: 299c3d2a-c318-4d30-af18-4b134fa7da6b
+
+	measure CPM = DIVIDE ( [Paid Spend] * 1000, [Paid Impressions] )
+		formatString: $0.00
+		displayFolder: Social analytics
+		lineageTag: 2ed33efd-fa58-43a4-8e70-1460aa698fd1
+
+	measure CPA = DIVIDE ( [Paid Spend], [Paid Purchases] )
+		formatString: $0.00
+		displayFolder: Social analytics
+		lineageTag: db03a3e1-146e-460f-b4c9-c8409685b3ae
+
+	measure 'Paid Conversion Rate' = DIVIDE ( [Paid Purchases], [Paid Link Clicks] )
+		formatString: 0.00%
+		displayFolder: Social analytics
+		lineageTag: da8793cf-d9eb-4d1c-aec9-06dce56e1c1e
+
+	measure 'Landing Rate' = DIVIDE ( [Landing Page Views], [Paid Link Clicks] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 59b860a3-3ba7-45df-be85-21302923e6ea
+
+	measure 'Cart Rate' = DIVIDE ( [Add to Cart], [Landing Page Views] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 6a03af05-ef00-4212-a3de-3f14a0be936f
+
+	measure 'Cart to Purchase Rate' = DIVIDE ( [Paid Purchases], [Add to Cart] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 3e2de9f1-d726-4c1f-b27b-14947a44763b
+
+	measure ROAS = DIVIDE ( [Paid Revenue], [Paid Spend] )
+		formatString: 0.00"x"
+		displayFolder: Social analytics
+		lineageTag: 45604e96-8671-4c3b-b745-c8bb30787ee1
+
+	measure 'Target ROAS' = DIVIDE ( [Paid Target Revenue], [Paid Spend] )
+		formatString: 0.00"x"
+		displayFolder: Social analytics
+		lineageTag: cb7f2443-8673-4244-82bc-139a6a4002b0
+
+	measure 'ROAS Variance' = [ROAS] - [Target ROAS]
+		formatString: +0.00"x";-0.00"x";0.00"x"
+		displayFolder: Social analytics
+		lineageTag: c70996c0-aeac-48f6-a88f-c362df5a6e60
+
+	measure 'Budget Utilization' = DIVIDE ( [Paid Spend], [Paid Budget] )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 4927c907-1ad0-46b3-b866-ce3b5c7f6d98
+
+	measure 'Spend Variance' = [Paid Spend] - [Paid Budget]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Social analytics
+		lineageTag: 93361e0b-de68-4e1b-a9ca-445d119028a4
+
+	measure 'Paid AOV' = DIVIDE ( [Paid Revenue], [Paid Purchases] )
+		formatString: $0.00
+		displayFolder: Social analytics
+		lineageTag: 8736e6b2-2ff3-4473-a67c-2d185b8119b5
+
+	measure 'Revenue vs Target' = [Paid Revenue] - [Paid Target Revenue]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: Social analytics
+		lineageTag: e95d0491-647f-4048-9e1e-2c5b9befee3b
+
+	measure 'Active Campaigns' = DISTINCTCOUNT ( FactPaidSocialDaily[CampaignKey] )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 492f8185-1c22-4515-9e99-bd71c5a96a95
+
+	measure 'Total Impressions PY' = CALCULATE ( [Total Impressions], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 3e64ac99-74b8-499c-8268-5626d1c0892a
+
+	measure 'Total Impressions YoY %' = DIVIDE ( [Total Impressions] - [Total Impressions PY], [Total Impressions PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: e1c2fdcc-05d7-43a0-be97-ec2fce2bb70e
+
+	measure 'Organic Impressions PY' = CALCULATE ( [Organic Impressions], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 3f1293c6-bae1-4f9c-8cb0-884d85f5e02e
+
+	measure 'Organic Impressions YoY %' = DIVIDE ( [Organic Impressions] - [Organic Impressions PY], [Organic Impressions PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: dd705cdf-dcbe-48ec-8235-375065a780af
+
+	measure 'Organic Engagements PY' = CALCULATE ( [Organic Engagements], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: a87134cb-637b-499f-b489-07f4653c12dd
+
+	measure 'Organic Engagements YoY %' = DIVIDE ( [Organic Engagements] - [Organic Engagements PY], [Organic Engagements PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: 277e1f08-a842-4283-a317-8e05d35f7373
+
+	measure 'Closing Followers PY' = CALCULATE ( [Closing Followers], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 7191b03c-59f1-4367-ae7a-3394f5a5691f
+
+	measure 'Closing Followers YoY %' = DIVIDE ( [Closing Followers] - [Closing Followers PY], [Closing Followers PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: ca164fe6-0ab8-4719-b7a5-e7f84ef5a314
+
+	measure 'Net Followers PY' = CALCULATE ( [Net Followers], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 8ea7303d-3c26-4301-b9b2-221e68108b3c
+
+	measure 'Net Followers YoY %' = DIVIDE ( [Net Followers] - [Net Followers PY], [Net Followers PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: dcda053c-2e5b-40b6-a188-e4184e409da8
+
+	measure 'Paid Spend PY' = CALCULATE ( [Paid Spend], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: $#,0.00
+		displayFolder: Social analytics
+		lineageTag: 223ac2d2-7700-4570-b85b-353a978ca709
+
+	measure 'Paid Spend YoY %' = DIVIDE ( [Paid Spend] - [Paid Spend PY], [Paid Spend PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: 3e64ea02-8fb2-4780-900d-47237164b94c
+
+	measure 'Paid Revenue PY' = CALCULATE ( [Paid Revenue], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: $#,0.00
+		displayFolder: Social analytics
+		lineageTag: ed933e00-2428-478e-acfe-ebc2fa36d5d8
+
+	measure 'Paid Revenue YoY %' = DIVIDE ( [Paid Revenue] - [Paid Revenue PY], [Paid Revenue PY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Social analytics
+		lineageTag: ad7ce52e-53f7-4f51-b140-f75e9571575c
+
+	measure 'ROAS PY' = CALCULATE ( [ROAS], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: 0.00"x"
+		displayFolder: Social analytics
+		lineageTag: 2b8a9f3d-5df7-4eb7-acdd-fd07c9c1c4ce
+
+	measure 'ROAS YoY x' = IF ( NOT ISBLANK ( [ROAS PY] ), [ROAS] - [ROAS PY] )
+		formatString: +0.00"x";-0.00"x";0.00"x"
+		displayFolder: Social analytics
+		lineageTag: 2847b69f-731b-4ca2-931f-5837cb5b859c
+
+	measure 'Organic Engagement Rate PY' = CALCULATE ( [Organic Engagement Rate], DATEADD ( DimDate[Date], -1, YEAR ) )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 79c96669-36a0-4c3c-8859-31df8baa10dc
+
+	measure 'Organic ER YoY pp' = IF ( NOT ISBLANK ( [Organic Engagement Rate PY] ), ( [Organic Engagement Rate] - [Organic Engagement Rate PY] ) * 100 )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: Social analytics
+		lineageTag: 89c5067c-e868-4f3b-93c9-057666ad0738
+
+	measure 'Lost Followers' = -[Unfollows]
+		formatString: #,0
+		displayFolder: Social analytics
+		lineageTag: 99cd66e7-81a3-418c-bcaf-95fa04d70f79
+
+	measure 'Completion 7D' = VAR StartOfWindow = MIN ( DimDate[Date] ) VAR LastEligible = MAX ( DimDate[Date] ) - 6 RETURN CALCULATE ( [Video Completion Rate], KEEPFILTERS ( FactContentDaily[PostAgeDays] <= 6 ), KEEPFILTERS ( DimContent[PublishDate] >= StartOfWindow ), KEEPFILTERS ( DimContent[PublishDate] <= LastEligible ) )
+		formatString: 0.0%
+		displayFolder: Social analytics
+		lineageTag: 4c2fd0cb-cb4a-41d3-8887-5e9b1cee12d6
+
+	measure Snapshot = "Month-end snapshot    " & [Audience Snapshot Label] & "          •          Follower shares across selected accounts"
+		displayFolder: Social analytics
+		lineageTag: a6b7479b-7aa3-470c-9af7-307e14c72b92
+
+	measure 'Funnel summary' = "Click to purchase    " & FORMAT(DIVIDE([Paid Purchases],[Paid Link Clicks]),"0.00%") & "                   Cart to purchase    " & FORMAT([Cart to Purchase Rate],"0.0%")
+		displayFolder: Social analytics
+		lineageTag: 64aaa00f-e895-4d83-955f-f5120cc32441
+
+	measure 'Growth plan' = "Net followers    " & FORMAT([Net Followers],"+#,0;-#,0;0") & "      /      Target    " & FORMAT([Net Followers Target],"#,0")
+		displayFolder: Social analytics
+		lineageTag: 7f76363f-f3c4-4146-b95b-0f7a8386c41d
+
+	measure 'Display Total Impressions' = VAR val = [Total Impressions] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: 69553ad4-2c85-459a-8f04-3f4502ee13ed
+
+	measure 'Compare Total Impressions' = VAR prev = CALCULATE([Total Impressions], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Total Impressions]),FORMAT(DIVIDE([Total Impressions]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: f8b364ad-afb9-484b-b35d-e38d70ca0c71
+
+	measure 'Display Organic Engagement Rate' = VAR val = [Organic Engagement Rate] RETURN IF(ISBLANK(val),"–",FORMAT(val,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: 3346a054-6251-4f5f-8a8c-07afb73c4336
+
+	measure 'Compare Organic Engagement Rate' = VAR prev = CALCULATE([Organic Engagement Rate], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Organic Engagement Rate]),FORMAT(([Organic Engagement Rate]-prev)*100,"+0.00;-0.00;0.00") & " pp YoY   ·   prior  " & FORMAT(prev,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: 42bfeaca-2fdc-43d0-832f-93a688291a0d
+
+	measure 'Display Closing Followers' = VAR val = [Closing Followers] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: d462ea39-de6c-4f1e-a90e-2d09b6c834f4
+
+	measure 'Compare Closing Followers' = VAR prev = CALCULATE([Closing Followers], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Closing Followers]),FORMAT(DIVIDE([Closing Followers]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: b59e15e5-04e8-4e40-96c0-74e90e0118f8
+
+	measure 'Display Net Followers' = VAR val = [Net Followers] RETURN IF(ISBLANK(val),"–",IF(val>0,"+","") & SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: c911697c-3444-4ac1-a177-f34051fa1492
+
+	measure 'Compare Net Followers' = VAR prev = CALCULATE([Net Followers], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Net Followers]),FORMAT(DIVIDE([Net Followers]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: 8a8e97a3-5c3f-49da-bc2d-d4bae121d7ff
+
+	measure 'Display ROAS' = VAR val = [ROAS] RETURN IF(ISBLANK(val),"–",FORMAT(val,"0.00") & "x")
+		displayFolder: KPI cards
+		lineageTag: 07b4a600-3a0b-4770-9af3-1d4734ee60d4
+
+	measure 'Compare ROAS' = FORMAT([ROAS Variance],"+0.00;-0.00;0.00") & "x vs target   " & FORMAT([Target ROAS],"0.00") & "x"
+		displayFolder: KPI cards
+		lineageTag: f9d7c702-7bdf-4ec1-a9d2-3a3c40a7da25
+
+	measure 'Display Posts Published' = VAR val = [Posts Published] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && FALSE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: 211fb421-b0c6-4ffc-a929-fa20e0320dc6
+
+	measure 'Compare Posts Published' = VAR prev = CALCULATE([Posts Published], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Posts Published]),FORMAT(DIVIDE([Posts Published]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: 0b1d643c-0074-4fd8-aca6-ad7fca5eaa19
+
+	measure 'Display Organic Impressions' = VAR val = [Organic Impressions] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: 96bb2aec-f617-457b-9a0a-6f6194e68f85
+
+	measure 'Compare Organic Impressions' = VAR prev = CALCULATE([Organic Impressions], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Organic Impressions]),FORMAT(DIVIDE([Organic Impressions]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: 0745f6aa-3636-4db3-9464-64ded4e4ada5
+
+	measure 'Display Organic Engagements' = VAR val = [Organic Engagements] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: 9c51797c-a048-4f84-8f6e-2ec242380406
+
+	measure 'Compare Organic Engagements' = VAR prev = CALCULATE([Organic Engagements], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Organic Engagements]),FORMAT(DIVIDE([Organic Engagements]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: 3e8354ef-35ee-4418-8d42-a796d3c952aa
+
+	measure 'Display Engagement Rate 7D' = VAR val = [Engagement Rate 7D] RETURN IF(ISBLANK(val),"–",FORMAT(val,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: a098f687-87aa-477f-8a18-c20d0b799a51
+
+	measure 'Compare Engagement Rate 7D' = VAR prev = CALCULATE([Engagement Rate 7D], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Engagement Rate 7D]),FORMAT(([Engagement Rate 7D]-prev)*100,"+0.00;-0.00;0.00") & " pp YoY   ·   prior  " & FORMAT(prev,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: 00cb6587-16a4-450b-8ab2-6bedca01757b
+
+	measure 'Display Completion 7D' = VAR val = [Completion 7D] RETURN IF(ISBLANK(val),"–",FORMAT(val,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: 32c9a701-63f9-4b9c-a27c-b1a64f3a95b0
+
+	measure 'Compare Completion 7D' = VAR prev = CALCULATE([Completion 7D], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Completion 7D]),FORMAT(([Completion 7D]-prev)*100,"+0.00;-0.00;0.00") & " pp YoY   ·   prior  " & FORMAT(prev,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: 842415fc-c866-4af3-8f8c-066882cd7435
+
+	measure 'Display Follower Growth Rate' = VAR val = [Follower Growth Rate] RETURN IF(ISBLANK(val),"–",IF(val>0,"+","") & FORMAT(val,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: d031c680-7de5-4f70-9c84-0f60b9fd11a4
+
+	measure 'Compare Follower Growth Rate' = VAR prev = CALCULATE([Follower Growth Rate], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Follower Growth Rate]),FORMAT(([Follower Growth Rate]-prev)*100,"+0.00;-0.00;0.00") & " pp YoY   ·   prior  " & FORMAT(prev,"0.00%"))
+		displayFolder: KPI cards
+		lineageTag: a9e8b821-7fd5-46d2-9563-28a64c428946
+
+	measure 'Display New Followers' = VAR val = [New Followers] RETURN IF(ISBLANK(val),"–",IF(val>0,"+","") & SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: 005c114e-5310-4944-81c7-930b6f3f8383
+
+	measure 'Compare New Followers' = VAR prev = CALCULATE([New Followers], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([New Followers]),FORMAT(DIVIDE([New Followers]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: f8efc35e-d3d1-4b99-bac4-9300a69e01a8
+
+	measure 'Display Lost Followers' = VAR val = [Lost Followers] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: ef609c66-a12b-44ca-80c6-464733941acf
+
+	measure 'Compare Lost Followers' = VAR prev = CALCULATE([Lost Followers], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Lost Followers]),FORMAT(DIVIDE([Lost Followers]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: 05652f7c-3564-4704-bb4f-4e103203d8c6
+
+	measure 'Display Paid Spend' = VAR val = [Paid Spend] RETURN IF(ISBLANK(val),"–","$" & SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0.00")))
+		displayFolder: KPI cards
+		lineageTag: 7b74814e-a023-439d-a51c-fdf37692912a
+
+	measure 'Compare Paid Spend' = FORMAT(DIVIDE([Spend Variance],[Paid Budget]),"+0.0%;-0.0%;0%") & " vs budget   $" & FORMAT([Paid Budget]/1000,"#,0.0") & "K"
+		displayFolder: KPI cards
+		lineageTag: 18a1a558-f606-4678-9164-bf14e2daeeba
+
+	measure 'Display Paid Revenue' = VAR val = [Paid Revenue] RETURN IF(ISBLANK(val),"–","$" & SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0.00")))
+		displayFolder: KPI cards
+		lineageTag: 79986027-c01e-4f50-9fff-914f86239b9f
+
+	measure 'Compare Paid Revenue' = VAR prev = CALCULATE([Paid Revenue], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Paid Revenue]),FORMAT(DIVIDE([Paid Revenue]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"$#,0.00"))
+		displayFolder: KPI cards
+		lineageTag: 7a222e89-d87b-481f-a316-81a3f6de7b5f
+
+	measure 'Display CPA' = VAR val = [CPA] RETURN IF(ISBLANK(val),"–","$" & SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && TRUE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0.00")))
+		displayFolder: KPI cards
+		lineageTag: 9bb40411-0636-454e-9721-6fa3b3eb3c45
+
+	measure 'Compare CPA' = VAR prev = CALCULATE([CPA], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([CPA]),FORMAT(DIVIDE([CPA]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"$#,0.00"))
+		displayFolder: KPI cards
+		lineageTag: 8e8afabb-87f4-4f6a-aad4-7365adc66b05
+
+	measure 'Display Paid Purchases' = VAR val = [Paid Purchases] RETURN IF(ISBLANK(val),"–",SWITCH(TRUE(),ABS(val)>=1000000,FORMAT(val/1000000,"0.00") & "M",ABS(val)>=10000 && FALSE(),FORMAT(val/1000,"0.00") & "K",FORMAT(val,"#,0")))
+		displayFolder: KPI cards
+		lineageTag: 891659ad-bbc1-473c-9c4c-57a3cc47d134
+
+	measure 'Compare Paid Purchases' = VAR prev = CALCULATE([Paid Purchases], DATEADD(DimDate[Date],-1,YEAR)) RETURN IF(NOT ISBLANK(prev) && prev <> 0 && NOT ISBLANK([Paid Purchases]),FORMAT(DIVIDE([Paid Purchases]-prev,prev),"+0.0%;-0.0%;0%") & " YoY   ·   prior  " & FORMAT(prev,"#,0"))
+		displayFolder: KPI cards
+		lineageTag: 6d3490c2-d1ee-4354-a731-2846e01dffb2
+
+	measure 'Timing tint' = SWITCH(TRUE(),[Engagement Rate 7D]>=0.08,"#56C9C3",[Engagement Rate 7D]>=0.06,"#B5ECF3","#EAF3F0")
+		displayFolder: Social analytics
+		lineageTag: 497e02c6-45ce-4832-b609-e32049e4ccea
+
+	measure 'Audience tint' = SWITCH(TRUE(),[Audience Share]>=0.15,"#56C9C3",[Audience Share]>=0.07,"#B5ECF3","#EAF3F0")
+		displayFolder: Social analytics
+		lineageTag: 6b18dea1-a509-4137-9528-1755aa7ab774
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 061d9162-653a-4646-a36a-46a55ba16f11
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4f7df4ae-b873-4279-988e-cabc711cda1e
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 1bf58483-a22b-4c39-b7e7-863d12c8f95b
+			defaultHierarchy: LocalDateTable_a9ac2725-e0c1-4ab3-8542-b3d608709c99.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 60979489-65ab-45e4-9182-47456c4a3998
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 8b8e7afc-36d1-4cc6-8532-715302e4cf43
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: c65ffca0-4e60-4a16-919b-901528ff8128
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: c61a82d4-92ab-4b47-ae66-e1baed0444b3
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ee5fcb3-87fc-4e05-9f45-d79c4990628d
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		variation Variation
+			isDefault
+			relationship: 88711780-fd8a-410b-ad65-a77090396bc3
+			defaultHierarchy: LocalDateTable_21bd2e15-6b55-46ad-83e3-4c1cb0a82a1c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthStart
+		dataType: dateTime
+		formatString: MMM yy
+		lineageTag: bb6771b6-54a5-4168-8b68-1ac7996c9a3f
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: a8356c04-cbbb-460e-887f-f1e7ffc4a18e
+			defaultHierarchy: LocalDateTable_8c3522d9-5317-46df-95cd-e0d6481e3c6a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 16c71ff9-3930-42bf-9ff5-552832212840
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		variation Variation
+			isDefault
+			relationship: 957438af-58ba-49fc-93f0-223c6416841d
+			defaultHierarchy: LocalDateTable_35b9a231-3180-434f-8335-21e83938eaba.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: e97af37a-9cc3-40b6-a48f-9efa2d6d2b1b
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 78fb8848-8570-4a94-a4b9-821db616df3f
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMonthEnd
+		dataType: int64
+		formatString: 0
+		lineageTag: a329e905-0b16-411c-b2d0-cef1dafae0c5
+		summarizeBy: sum
+		sourceColumn: IsMonthEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\DimDate.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"YearMonth", type date}, {"MonthStart", type date}, {"WeekStart", type date}, {"DayOfWeek", type text}, {"DayOfWeekNumber", Int64.Type}, {"IsMonthEnd", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

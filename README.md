@@ -103,7 +103,7 @@ Star schema: **5 dimension tables** feed **4 daily-grain fact tables**, joined t
 
 > **Grain:** 730 days × 5 platforms × content/campaign/demographic keys. **Data period:** 1 Dec 2024 – 30 Nov 2026 (730 days). **Default selection:** 1 Dec 2025 – 30 Nov 2026 vs. prior 12 months.
 
-→ **Full field definitions:** [Data_Dictionary.csv](data/Dictionary.csv) · **All measures with DAX:** [KPI_DAX_Catalog.md](Documentation/KPI_DAX_Catalog.md)
+→ **Full field definitions:** [Documentation/Data_Dictionary.csv](Documentation/Data_Dictionary.csv) · **All measures with DAX:** [KPI_DAX_Catalog.md](Documentation/KPI_DAX_Catalog.md)
 
 ---
 

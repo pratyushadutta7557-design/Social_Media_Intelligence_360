@@ -1,0 +1,125 @@
+table FactPaidSocialDaily
+	lineageTag: ff8ec397-ac94-4903-a6be-349e6941a696
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ec3d36e-232d-4ad7-908f-7f61d1705179
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: string
+		lineageTag: 61ecd5a9-058e-4d12-b929-6aade00400ec
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignKey
+		dataType: string
+		lineageTag: 152831fe-97b9-4703-b76d-de879a568418
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetUSD
+		dataType: double
+		lineageTag: 5986cf3e-4c00-4610-9c09-bc8d069df7f8
+		summarizeBy: sum
+		sourceColumn: BudgetUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SpendUSD
+		dataType: double
+		lineageTag: e8fcb36f-151c-4b61-b976-c485880c6229
+		summarizeBy: sum
+		sourceColumn: SpendUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaidImpressions
+		dataType: int64
+		formatString: 0
+		lineageTag: e0622bbd-a05b-449c-b9ad-ee04671e19af
+		summarizeBy: sum
+		sourceColumn: PaidImpressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidLinkClicks
+		dataType: int64
+		formatString: 0
+		lineageTag: dae6fded-e3e8-4829-8bf9-44698cde064a
+		summarizeBy: sum
+		sourceColumn: PaidLinkClicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column LandingPageViews
+		dataType: int64
+		formatString: 0
+		lineageTag: fee1e5f0-6e8d-4155-8f03-bb0db8970360
+		summarizeBy: sum
+		sourceColumn: LandingPageViews
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddToCart
+		dataType: int64
+		formatString: 0
+		lineageTag: e305d68a-c98a-4673-a179-9a34def81757
+		summarizeBy: sum
+		sourceColumn: AddToCart
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purchases
+		dataType: int64
+		formatString: 0
+		lineageTag: ad5e6e94-6241-4305-a34c-a7820c047ac8
+		summarizeBy: sum
+		sourceColumn: Purchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttributedRevenueUSD
+		dataType: double
+		lineageTag: 3e6fe5c8-f8fa-444f-9f91-0f2bb2540b3c
+		summarizeBy: sum
+		sourceColumn: AttributedRevenueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetRevenueUSD
+		dataType: double
+		lineageTag: b241055f-6ccf-41ef-8dd2-3c683901908c
+		summarizeBy: sum
+		sourceColumn: TargetRevenueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactPaidSocialDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\FactPaidSocialDaily.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"AccountKey", type text}, {"CampaignKey", type text}, {"BudgetUSD", type number}, {"SpendUSD", type number}, {"PaidImpressions", Int64.Type}, {"PaidLinkClicks", Int64.Type}, {"LandingPageViews", Int64.Type}, {"AddToCart", Int64.Type}, {"Purchases", Int64.Type}, {"AttributedRevenueUSD", type number}, {"TargetRevenueUSD", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,95 @@
+table FactAccountDaily
+	lineageTag: 2cf6b262-a17a-4d70-a40e-cd6f1bc86d31
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 68198b53-e7b6-4fd0-80f7-337cac5269fe
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: string
+		lineageTag: 77aff98f-03db-4a5b-aa1a-150da322db76
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningFollowers
+		dataType: int64
+		formatString: 0
+		lineageTag: 821c62c6-59b6-429f-a5af-39c17716a169
+		summarizeBy: sum
+		sourceColumn: OpeningFollowers
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewFollowers
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ea33e2b-8660-4e4f-8aa9-ce88c1751d55
+		summarizeBy: sum
+		sourceColumn: NewFollowers
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unfollows
+		dataType: int64
+		formatString: 0
+		lineageTag: b49718a3-bfcb-4cb1-8205-cf91b5f65340
+		summarizeBy: sum
+		sourceColumn: Unfollows
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClosingFollowers
+		dataType: int64
+		formatString: 0
+		lineageTag: 9149ba58-8a93-48c3-8e74-be2f117651e1
+		summarizeBy: sum
+		sourceColumn: ClosingFollowers
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProfileVisits
+		dataType: int64
+		formatString: 0
+		lineageTag: 510eb1b8-19ce-48a7-b0be-c5b1c91110aa
+		summarizeBy: sum
+		sourceColumn: ProfileVisits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrganicImpressionsTarget
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f67f021-0fdf-4507-b753-9c21976878c7
+		summarizeBy: sum
+		sourceColumn: OrganicImpressionsTarget
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetFollowersTarget
+		dataType: int64
+		formatString: 0
+		lineageTag: d6f77fe1-0ec0-4108-879a-543a92d71652
+		summarizeBy: sum
+		sourceColumn: NetFollowersTarget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactAccountDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\FactAccountDaily.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"AccountKey", type text}, {"OpeningFollowers", Int64.Type}, {"NewFollowers", Int64.Type}, {"Unfollows", Int64.Type}, {"ClosingFollowers", Int64.Type}, {"ProfileVisits", Int64.Type}, {"OrganicImpressionsTarget", Int64.Type}, {"NetFollowersTarget", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

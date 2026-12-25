@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimAccount","DimAudience","DimCampaign","DimContent","DimDate","FactAccountDaily","FactAudienceMonthly","FactContentDaily","FactPaidSocialDaily"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimAccount
+ref table DimAudience
+ref table DimCampaign
+ref table DateTableTemplate_153f18eb-b2f1-4a0f-a545-e06a57275294
+ref table LocalDateTable_f32f5439-2d24-4540-b606-14a092189eaa
+ref table LocalDateTable_bef2b6de-fac8-4556-9f7e-2cd157d7c899
+ref table DimContent
+ref table LocalDateTable_c8a1c6d9-34fb-488f-b5df-f6506e661fcf
+ref table DimDate
+ref table LocalDateTable_a9ac2725-e0c1-4ab3-8542-b3d608709c99
+ref table LocalDateTable_21bd2e15-6b55-46ad-83e3-4c1cb0a82a1c
+ref table LocalDateTable_8c3522d9-5317-46df-95cd-e0d6481e3c6a
+ref table LocalDateTable_35b9a231-3180-434f-8335-21e83938eaba
+ref table FactAccountDaily
+ref table FactAudienceMonthly
+ref table FactContentDaily
+ref table FactPaidSocialDaily
+
+ref cultureInfo en-US
+

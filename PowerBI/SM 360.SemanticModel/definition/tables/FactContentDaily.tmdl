@@ -1,0 +1,130 @@
+table FactContentDaily
+	lineageTag: e38b0dca-60f7-46b4-ada7-6552c209e268
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: c027a913-4e2f-4af4-b3f6-7212a7a954e7
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: string
+		lineageTag: 2e4962a9-ced7-4546-a31f-4f5baa27c5e8
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContentKey
+		dataType: string
+		lineageTag: 64121e0e-ccb3-471b-bfe6-24372c00e188
+		summarizeBy: none
+		sourceColumn: ContentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostAgeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: d2f71c76-b272-4548-9ebe-4fa67f6e24b5
+		summarizeBy: sum
+		sourceColumn: PostAgeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: cd0e0a4c-1dfe-418f-b723-d58f7c120e1d
+		summarizeBy: sum
+		sourceColumn: Impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Likes
+		dataType: int64
+		formatString: 0
+		lineageTag: ca684390-152b-41e2-94bf-6d0d047c8a38
+		summarizeBy: sum
+		sourceColumn: Likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comments
+		dataType: int64
+		formatString: 0
+		lineageTag: 9053f365-d369-445f-9b01-fda04d215f78
+		summarizeBy: sum
+		sourceColumn: Comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shares
+		dataType: int64
+		formatString: 0
+		lineageTag: f041a480-024b-4c00-90ab-3b4b32911365
+		summarizeBy: sum
+		sourceColumn: Shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column Saves
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bd272d6-4ef4-4640-a22a-6188dd90c6ff
+		summarizeBy: sum
+		sourceColumn: Saves
+
+		annotation SummarizationSetBy = Automatic
+
+	column LinkClicks
+		dataType: int64
+		formatString: 0
+		lineageTag: 309b1b39-7f62-4eb3-b46c-42f5207de98a
+		summarizeBy: sum
+		sourceColumn: LinkClicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column VideoViews
+		dataType: int64
+		formatString: 0
+		lineageTag: e0b7fe2b-c23f-4d1b-a2be-aa477c9c1a68
+		summarizeBy: sum
+		sourceColumn: VideoViews
+
+		annotation SummarizationSetBy = Automatic
+
+	column VideoCompletions
+		dataType: int64
+		formatString: 0
+		lineageTag: 5673a422-6ed9-4546-8d14-2f16f284fc53
+		summarizeBy: sum
+		sourceColumn: VideoCompletions
+
+		annotation SummarizationSetBy = Automatic
+
+	column WatchSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 382d8b24-6971-4030-a836-d19926e473b0
+		summarizeBy: sum
+		sourceColumn: WatchSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactContentDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\Social_Media_Intelligence_360\data\FactContentDaily.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"AccountKey", type text}, {"ContentKey", type text}, {"PostAgeDays", Int64.Type}, {"Impressions", Int64.Type}, {"Likes", Int64.Type}, {"Comments", Int64.Type}, {"Shares", Int64.Type}, {"Saves", Int64.Type}, {"LinkClicks", Int64.Type}, {"VideoViews", Int64.Type}, {"VideoCompletions", Int64.Type}, {"WatchSeconds", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

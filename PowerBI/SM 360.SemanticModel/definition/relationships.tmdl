@@ -1,0 +1,79 @@
+relationship 6c516411-1bbf-445d-8e0f-d7ba850450b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCampaign.StartDate
+	toColumn: LocalDateTable_f32f5439-2d24-4540-b606-14a092189eaa.Date
+
+relationship 860c56fa-8da5-4d77-b84b-3e99bf84f36b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCampaign.EndDate
+	toColumn: LocalDateTable_bef2b6de-fac8-4556-9f7e-2cd157d7c899.Date
+
+relationship 98fd3960-6f3a-4b6b-bacd-ef6d41f4cb2a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimContent.PublishDate
+	toColumn: LocalDateTable_c8a1c6d9-34fb-488f-b5df-f6506e661fcf.Date
+
+relationship 1bf58483-a22b-4c39-b7e7-863d12c8f95b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_a9ac2725-e0c1-4ab3-8542-b3d608709c99.Date
+
+relationship 88711780-fd8a-410b-ad65-a77090396bc3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.YearMonth
+	toColumn: LocalDateTable_21bd2e15-6b55-46ad-83e3-4c1cb0a82a1c.Date
+
+relationship a8356c04-cbbb-460e-887f-f1e7ffc4a18e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.MonthStart
+	toColumn: LocalDateTable_8c3522d9-5317-46df-95cd-e0d6481e3c6a.Date
+
+relationship 957438af-58ba-49fc-93f0-223c6416841d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.WeekStart
+	toColumn: LocalDateTable_35b9a231-3180-434f-8335-21e83938eaba.Date
+
+relationship AutoDetected_74928174-1aeb-49ab-bd3b-8b9b440880d9
+	fromColumn: FactAccountDaily.AccountKey
+	toColumn: DimAccount.AccountKey
+
+relationship AutoDetected_09278715-0eb4-445f-af2c-33bc6342e2b2
+	fromColumn: FactAccountDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_0c14ec49-7e44-4fab-a46e-ffb7c819570d
+	fromColumn: FactAudienceMonthly.AccountKey
+	toColumn: DimAccount.AccountKey
+
+relationship AutoDetected_e6087650-1b15-481a-9fab-2c748fc037da
+	fromColumn: FactAudienceMonthly.AudienceKey
+	toColumn: DimAudience.AudienceKey
+
+relationship AutoDetected_e56c6778-5e27-4ee9-87cc-67c0db1c35bd
+	fromColumn: FactAudienceMonthly.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_8fa502bd-94b0-4861-a915-8fe67890d510
+	fromColumn: FactContentDaily.AccountKey
+	toColumn: DimAccount.AccountKey
+
+relationship AutoDetected_ba03695d-27cf-4d1a-b380-2e654ab78711
+	fromColumn: FactContentDaily.ContentKey
+	toColumn: DimContent.ContentKey
+
+relationship AutoDetected_ba26b10e-b654-4906-8809-cc0f5097a91b
+	fromColumn: FactContentDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_fe2155a5-e681-4ccb-a2cc-e51f996e548c
+	fromColumn: FactPaidSocialDaily.AccountKey
+	toColumn: DimAccount.AccountKey
+
+relationship AutoDetected_065226dd-86c6-466b-8717-8af981988929
+	fromColumn: FactPaidSocialDaily.CampaignKey
+	toColumn: DimCampaign.CampaignKey
+
+relationship AutoDetected_d9153595-52a9-4018-a440-50ec948f172e
+	fromColumn: FactPaidSocialDaily.DateKey
+	toColumn: DimDate.DateKey
+
